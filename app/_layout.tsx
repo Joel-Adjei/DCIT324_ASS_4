@@ -1,24 +1,13 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Drawer } from "expo-router/drawer";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Drawer>
+      <Drawer.Screen name="(tabs)" options={{ title: "Pokédex" }} />
+      <Drawer.Screen name="settings" options={{ title: "Settings" }} />
+      <Drawer.Screen name="help" options={{ title: "Help" }} />
+      <Drawer.Screen name="support" options={{ title: "Support" }} />
+      <Drawer.Screen name="logout" options={{ title: "Logout" }} />
+    </Drawer>
   );
 }
